@@ -1,0 +1,19 @@
+{
+    "name": "certichain-local-blockchain",
+    "version": "2.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Hardhat 3 local EVM node for the PHP CertiChain application",
+    "engines": {
+        "node": ">=22.13.0"
+    },
+    "scripts": {
+        "node": "hardhat node --hostname 127.0.0.1 --port 8545",
+        "compile": "hardhat compile"
+    },
+    "devDependencies": {
+        "hardhat": "3.23.0",
+        "tsx": "^4.19.2",
+        "typescript": "^5.8.3"
+    }
+}

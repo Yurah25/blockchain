@@ -1,0 +1,13 @@
+<?= $this->extend('layout') ?>
+<?= $this->section('content') ?>
+<div class="verify-hero"><div class="eyebrow">PUBLIC VERIFICATION</div><h1>Verifikasi keaslian sertifikat</h1><p>Masukkan kode sertifikat dan unggah file PDF. Sistem menghitung SHA-256 kemudian membandingkannya dengan hash yang dicatat pada smart contract.</p></div>
+<div class="panel form-panel narrow"><form method="post" action="<?= site_url('verify') ?>" enctype="multipart/form-data" class="form-stack">
+<?= csrf_field() ?><label>Kode sertifikat<input name="certificate_code" required placeholder="CERT-2026-1A2B3C4D5E6F7788" value="<?= esc($oldCode ?? '') ?>"></label><label>File sertifikat asli / yang akan diperiksa (PDF, maksimal 5 MB)<input type="file" name="certificate_pdf" accept="application/pdf,.pdf" required></label><button class="btn btn-primary" type="submit">Verifikasi ke blockchain</button></form></div>
+<?php if ($result): $state = $result['status'] ?? 'unknown'; $class = in_array($state, ['valid'], true) ? 'result-valid' : (in_array($state, ['modified','revoked','not_found'], true) ? 'result-bad' : 'result-warn'); ?>
+<div class="result-card <?= $class ?>"><div class="result-title"><span class="result-symbol"><?= $state === 'valid' ? '✓' : ($state === 'modified' ? '!' : 'i') ?></span><div><small>HASIL PEMERIKSAAN</small><h2><?= esc(strtoupper(str_replace('_',' ', $state))) ?></h2></div></div><p><?= esc($result['message'] ?? '') ?></p>
+<?php if (! empty($result['expected_hash'])): ?><div class="hash-compare"><div><small>Hash acuan dari blockchain</small><code><?= esc($result['expected_hash']) ?></code></div><div><small>Hash file yang diunggah</small><code><?= esc($result['uploaded_hash']) ?></code></div></div><?php elseif (! empty($result['uploaded_hash'])): ?><small>Hash file yang diunggah</small><code><?= esc($result['uploaded_hash']) ?></code><?php endif; ?>
+<?php if (! empty($result['issuer'])): ?><div class="detail-grid compact"><div><small>Alamat penerbit</small><strong><?= esc($result['issuer']) ?></strong></div><div><small>Waktu pencatatan</small><strong><?= esc($result['issued_at'] ?? '-') ?></strong></div></div><?php endif; ?>
+<?php if (! empty($result['certificate'])): ?><p class="muted">Metadata database: <?= esc($result['certificate']['recipient_name']) ?> - <?= esc($result['certificate']['certificate_title']) ?></p><?php endif; ?>
+</div><?php endif; ?>
+<div class="notice"><strong>Catatan:</strong> bila jaringan blockchain tidak dapat dihubungi, sistem akan menampilkan status gagal memeriksa dan tidak menyatakan sertifikat valid. PDF yang diubah akan memiliki hash berbeda.</div>
+<?= $this->endSection() ?>

@@ -1,0 +1,12 @@
+{
+  "project": "CertiChain",
+  "version": "2.0.0-laragon-complete",
+  "created": "2026-11-30",
+  "framework": "CodeIgniter 4.7.6 via Composer",
+  "backend": "PHP 8.2+",
+  "database": "MySQL/MariaDB",
+  "blockchain": "Solidity + Hardhat 3.23.0 JSON-RPC local",
+  "vendor_included": false,
+  "node_modules_included": false,
+  "note": "Full project bootstrap and source are included. Composer/npm dependencies are installed locally by the user."
+}

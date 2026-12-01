@@ -1,0 +1,6 @@
+[
+  {"type":"function","name":"registerCertificate","stateMutability":"nonpayable","inputs":[{"name":"codeHash","type":"bytes32"},{"name":"documentHash","type":"bytes32"}],"outputs":[]},
+  {"type":"function","name":"revokeCertificate","stateMutability":"nonpayable","inputs":[{"name":"codeHash","type":"bytes32"}],"outputs":[]},
+  {"type":"function","name":"getCertificateByCodeHash","stateMutability":"view","inputs":[{"name":"codeHash","type":"bytes32"}],"outputs":[{"name":"documentHash","type":"bytes32"},{"name":"exists","type":"bool"},{"name":"revoked","type":"bool"},{"name":"issuer","type":"address"},{"name":"issuedAt","type":"uint64"}]},
+  {"type":"function","name":"owner","stateMutability":"view","inputs":[],"outputs":[{"name":"","type":"address"}]}
+]

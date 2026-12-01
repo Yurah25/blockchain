@@ -1,0 +1,10 @@
+/vendor/
+/.env
+/writable/cache/*
+/writable/logs/*
+/writable/session/*
+/writable/uploads/certificates/*
+!/writable/uploads/certificates/.gitkeep
+/blockchain/node_modules/
+/blockchain/artifacts/
+/blockchain/cache/

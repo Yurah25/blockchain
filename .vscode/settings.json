@@ -1,0 +1,20 @@
+{
+    "files.associations": {
+        "*.php": "php"
+    },
+    "editor.formatOnSave": false,
+    "php.validate.enable": true,
+    "intelephense.environment.phpVersion": "8.3.0",
+    "intelephense.environment.includePaths": [
+        "${workspaceFolder}/vendor/codeigniter4/framework/system"
+    ],
+    "intelephense.files.maxSize": 3000000,
+    "search.exclude": {
+        "**/vendor": true,
+        "**/writable": true,
+        "**/node_modules": true
+    },
+    "files.exclude": {
+        "**/.DS_Store": true
+    }
+}

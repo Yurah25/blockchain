@@ -1,0 +1,9 @@
+VIDEO PRESENTASI CERTICHAIN
+
+Video 1 - Presentasi sistem:
+URL: [tempel tautan setelah video direkam dan diunggah]
+
+Video 2 - Demonstrasi penggunaan dan uji validasi:
+URL: [tempel tautan setelah video direkam dan diunggah]
+
+Jangan menyerahkan placeholder sebagai tautan video. Rekam aplikasi yang benar-benar berjalan, lalu isi kedua URL ini.

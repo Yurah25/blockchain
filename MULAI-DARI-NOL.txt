@@ -1,0 +1,21 @@
+CERTICHAIN - MULAI DARI NOL (WINDOWS)
+
+Tidak perlu membuka Terminal Laragon. Pakai Laragon GUI untuk MySQL, VS Code CMD untuk perintah.
+
+1. File Explorer > C:\laragon\www. Rename folder CertiChain lama menjadi CertiChain_BACKUP_OLD (jangan hapus).
+2. Extract ZIP baru langsung ke C:\laragon\www. Pastikan path menjadi C:\laragon\www\CertiChain.
+3. VS Code > File > Open Folder > C:\laragon\www\CertiChain.
+4. Laragon GUI > Start All. Buka http://localhost/phpmyadmin dan import database\certichain_db.sql jika database belum ada.
+5. VS Code > Terminal > New Terminal > Command Prompt. Ketik:
+   cd /d C:\laragon\www\CertiChain
+   php -v
+   composer --version
+   composer install
+6. Jalankan:
+   php spark cache:clear
+   php spark routes
+   php spark db:table users
+   php spark serve --host 127.0.0.1 --port 8081
+7. Biarkan terminal server terbuka. Buka http://127.0.0.1:8081/ dan /login.
+8. Akun demo: admin@certichain.local / Admin123! (ganti setelah login).
+9. Blockchain: terminal CMD VS Code kedua, masuk ke blockchain, jalankan npm install lalu npm run node. Ikuti blockchain\DEPLOYMENT.md.
